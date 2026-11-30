@@ -172,11 +172,11 @@
 
         <div class="about__info about__info_ai-native">
             <p>A large payment system. Under NDA.</p>
-            <p>I rebuilt the design process there. Not "we plugged in ChatGPT". The whole thing, from how a meeting with stakeholders turns into a task to how an interface gets assembled.</p>
+            <p>I rebuilt the design process there: not "we plugged in ChatGPT", the whole path from a stakeholder meeting to an assembled interface.</p>
             <ul>
-                <li>A 5+ year old platform, several teams, leftovers of a few design systems. Now one, and agents build out of it instead of inventing a screen from scratch. Every screen comes out in our brand and matches the one next to it.</li>
-                <li>Interfaces are assembled by agents. I develop the system and run the layer that catches what they make up: linters, drift checks, tests, review.</li>
-                <li>The design process was rewritten and set up for every team, not only product. Marketing, sales and support ship interfaces the same way.</li>
+                <li>Five years of platform and leftovers of several design systems. Now one, and agents build from it.</li>
+                <li>Agents assemble the interfaces. I build the system and the checks that catch what they make up.</li>
+                <li>I rewrote the process for every department, from product to marketing, sales and support.</li>
             </ul>
             <p class="p-link"><button id="openModalAiNative" class="link"><span class="link__text">View more details about this project</span>&nbsp;<span class="link-arrow"></span></button></p>
         </div>
@@ -594,8 +594,7 @@
         <article class="modal-article">
             <h5 class="modal-article__h5">About</h5>
             <section  class="modal-article__section">
-                <p>A large payment system. Under NDA.</p>
-                <p>On paper I am a product designer. In practice the year went into rebuilding how design gets made in the company at all: where a task comes from, where the truth about an interface lives, what a person decides and what an agent assembles.</p>
+                <p>This year went into rebuilding how design gets made in the company: where a task comes from, where the truth about an interface lives, what a person decides and what an agent assembles.</p>
             </section>
         </article>
 
@@ -610,49 +609,44 @@ Figma &rarr; handoff &rarr; dev         agent assembles from the system
 New / Final / Release 2.0     checked by machine
 notes after a meeting         transcript &rarr; summary &rarr; Jira &rarr; PR
 product team only             a process per department: marketing,
-                              sales, support, locales, KAMs, merchants</code></pre>
+                              sales, support, KAMs, merchants</code></pre>
             </div>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">Before</h5>
             <section  class="modal-article__section">
-                <p>The platform is over five years old: a payment widget, a back office, client cabinets, a wallet. Many directions, merchants of every size and status, and nobody could tell me how many teams. The design lived in about ten Figma files. One of them was the UI kit, with pages called New, Final, Release 2.0 and so on. Widgets, Marketing and Wallets each had a file of their own, and every file was a stack of pages from different stages of a decision, with the final version somewhere in between. There was no place where the interface was true, and every new screen drifted away from the one next to it.</p>
-                <p>The usual move here is to pick one of the systems and declare it the standard. I didn't go that way: the old ones drifted because nobody checked anything, and a new one would drift for the same reason.</p>
+                <p>The platform is over five years old: a payment widget, a back office, customer portals, a wallet. Many business lines, merchants of every size and status, and nobody could tell me how many teams. The design lived in about ten Figma files. One was the UI kit, with pages called New, Final, Release 2.0 and so on. Widgets, Marketing and Wallets each had a file of their own, every one a stack of pages from different stages of a decision. The final version of a screen could be on any of those pages, and every new screen drifted away from the one next to it.</p>
+                <p>The usual move is to pick one of the systems and declare it the standard. I didn't: the old ones drifted because nobody checked anything, and a new one would drift for the same reason.</p>
             </section>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">One system, and a machine that checks it</h5>
             <section  class="modal-article__section">
-                <p>Instead we put five layers into one repository: tokens, design.md with the rules, a spec per component, Storybook with the code, prototypes of whole screens. People read them, agents read them.</p>
-                <p>Each part of the system has one place where it is real: tokens in JSON, rules in Markdown, component code in Storybook, screens in prototypes, decisions in a log with dates and rejected options. When two sources disagree, that is a bug, and it gets fixed at the source.</p>
-                <p>The rules hold on checks, not on discipline. A token linter fails the build on any hex or px that bypasses the system, a separate check catches drift from the Figma kit, a registry shows which specs have fallen behind the code, and there are story tests and a page audit on top. The agent runs all of it itself and writes a report, and I review the interface rather than the code.</p>
+                <p>Instead we put five layers into one repository that both people and agents read: tokens in JSON, rules in design.md, a spec per component, Storybook with the code, screen prototypes, plus a decision log with dates and rejected options. When two sources disagree, that is a bug, and it gets fixed at the source.</p>
+                <p>A token linter fails the build on any hex or px that bypasses the system. A separate check catches drift from the Figma kit, a registry shows which specs have fallen behind the code, plus story tests and a page audit. The agent runs all of it and writes a report; I review the interface rather than the code.</p>
             </section>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">Components and patterns</h5>
             <section  class="modal-article__section">
-                <p>The library stands on two things: the UI kit from the previous years and shadcn/ui, which we took as the base. Before building anything we went through other teams' Storybooks, the ones assembled properly, and took what held up.</p>
-                <p>Out of that came a large library. Components. Patterns, meaning screens assembled from several components. And for each of them the rules: where it may be used and where it may not. Every component is finished once and in full: all states, tests, automated checks, and on top of that an independent review by an agent working through a checklist. After that the component is static. Nobody edits it per screen.</p>
+                <p>The library stands on the UI kit from the previous years and on shadcn/ui as the base, with what held up in other teams' Storybooks. It has components, patterns (screens assembled from several components), and for each the rules: where it may be used and where it may not. Every component is finished once and in full: all states, tests, automated checks, and then an independent review by an agent working through a checklist. After that nobody edits it per screen.</p>
             </section>
         </article>
 
         <article class="modal-article">
-            <h5 class="modal-article__h5">Skills on top of the library</h5>
+            <h5 class="modal-article__h5">Skills on the library</h5>
             <section  class="modal-article__section">
-                <p>Above the components sit skills: instructions an agent loads for one particular job.</p>
-                <p>A UX skill checks a screen or a prototype for the UX decisions, the usual mistakes, and comes back with recommendations. A UI skill works on visual balance, rhythm and spacing of a screen assembled from finished components, without touching the components themselves. Copy skills write the text for the product, the interface, a landing page or a presentation from the brand book and the decisions already made, so the old wording stops leaking in from the legacy.</p>
+                <p>Above the components sit skills, instructions an agent loads for one job. A UX skill reviews a screen or prototype for the usual mistakes and returns recommendations. A UI skill fixes the visual rhythm and spacing of a screen built from finished components. Copy skills write interface text, landing pages and presentations from the brand book and the decision log, so legacy wording stops leaking in.</p>
             </section>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">The process around the system</h5>
             <section  class="modal-article__section">
-                <p>A design system on its own changes nothing while tasks keep arriving and leaving the old way. So the whole path of a task was rewritten, and it starts with a meeting.</p>
-                <p>A meeting with stakeholders used to leave behind a recording nobody rewatched. Now the recording is transcribed locally, on our own machine, with the speakers separated, and a summary is built from it: what was decided, what is still open, what was shown, who owes what to whom. Every item has a timecode. Nobody watches a three-hour meeting a second time.</p>
-                <p>Then the summary goes to its places. Decisions to the log. Questions to the open list. Tasks to the stakeholder and into Jira, with the context from the meeting attached. The result shows up as a pull request, and the merge closes the task.</p>
+                <p>A system changes nothing while tasks arrive the old way, so the path of a task now starts at the meeting. We transcribe the recording of a stakeholder meeting locally, on our own machine, with the speakers separated, and build a summary: what was decided, what is open, what was shown, who owes what. Every item has a timecode. A human approves the summary, then it fans out: decisions to the log, open questions to their owners, tasks into Jira with the context attached. The work comes back as a pull request, and the merge closes the task.</p>
             </section>
         </article>
 
@@ -671,33 +665,30 @@ decisions        decision log: date, reason, what we rejected
 questions        open questions, owned by someone
 tasks            to the stakeholder and into Jira,
                  with the context attached
-delivery         pull request. The task closes on the merge,
-                 not on someone's memory</code></pre>
+delivery         pull request. The task closes on the merge</code></pre>
             </div>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">For every team</h5>
             <section  class="modal-article__section">
-                <p>Interfaces in the company are needed well beyond product: by marketing, sales and support, and by every direction the business runs in, each with its own locales, countries, languages, key account managers and merchants. Their requests used to wait in line behind the roadmap and get built from whatever was at hand, which is how extra versions of a button kept appearing.</p>
-                <p>Now any team takes the same system, works with an agent and gets a working page with every state, dark mode and RTL, on a link. Engineering connects the backend and ships. For each department and direction we wrote its own process on top of that system, with its own set-up.</p>
-                <p>I kept visual search, the key copy and micro-interactions for myself: these are what tell the product from its neighbour, and an agent averages them down to a common denominator.</p>
+                <p>Marketing, sales, support and every business line need interfaces too, each with its own languages, key account managers and merchants. Their requests used to wait in line behind the roadmap and get built from whatever was at hand, which is how extra versions of a button kept appearing. Now any team takes the same system, works with an agent and gets a working page with every state, dark mode and RTL, as a shareable link. Engineering connects the backend and ships.</p>
             </section>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">Security</h5>
             <section  class="modal-article__section">
-                <p>In a payment company this is the first question. The system works with the interface layer only and never touches money or customer data. Data in prototypes and prompts is synthetic. The repository is separate, access is by role, production code goes through the usual review and CI. What must never reach an AI tool is written down together with security and checked. PCI SSC treats AI as any other technology in scope, and so do we.</p>
+                <p>The system works with the interface layer only and never touches money or customer data. Data in prototypes and prompts is synthetic. The repository is separate, access is by role, production code goes through the usual review and CI. The list of what must never reach an AI tool is agreed with the security team and checked regularly. PCI SSC treats AI as any other technology in scope, and so do we.</p>
             </section>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">Outcome</h5>
             <section  class="modal-article__section">
-                <p>Every design process in the company was rebuilt, and most of it by trial and error: which checks catch the real mistakes, which implementation holds up, how to keep the departments in sync with each other. What is in place now is the version that survived.</p>
-                <p>The number of screens grew several times over, and so did their quality. A simple decision no longer needs a chain of people: the path from an idea of a product manager or an analyst to an interface in production got shorter, with fewer steps and fewer hands in each of them.</p>
-                <p>The designer's job changed with it. I used to move inputs around by hand. Now I set the rules, the patterns and the checks, and people and agents build with them.</p>
+                <p>Most of this was found by trial and error: which checks catch the real mistakes, which implementation holds up, how to keep the departments in sync. What is in place now is the version that survived.</p>
+                <p>The number of screens grew several times over, and every one of them passes the same checks. The path from a product manager's or analyst's idea to an interface in production got shorter: fewer steps, fewer hands.</p>
+                <p>I kept visual exploration, the key copy and micro-interactions for myself: these are what tell the product from its neighbour, and an agent averages them down to a common denominator. The rest of the designer's job moved from placing fields by hand to setting the rules, patterns and checks that people and agents build with.</p>
             </section>
         </article>
     </main>
