@@ -632,9 +632,18 @@ product team only             a process per department: marketing,
         </article>
 
         <article class="modal-article">
-            <h5 class="modal-article__h5">How a decision gets made</h5>
+            <h5 class="modal-article__h5">Components and patterns</h5>
             <section  class="modal-article__section">
-                <p>One case instead of a description of the method. In stock shadcn the input border has 1.26:1 contrast against the background. For a labelled field that will do, but the same token draws the checkbox and the radio, where the border is the only sign of a control, and WCAG asks for 3:1. I had the agent collect how nine design systems solved this and verify the numbers against their sources: from 19.6:1 at GOV.UK down to 1.43:1 at Primer. We took just over 3:1, like Polaris and Atlassian; the darker option was rejected because the borders get heavy. The decision log got the date, the choice, the reason and the rejected option, so the agent will not offer it again.</p>
+                <p>The library stands on two things: the UI kit from the previous years and shadcn/ui, which we took as the base. Before building anything we went through other teams' Storybooks, the ones assembled properly, and took what held up.</p>
+                <p>Out of that came a large library. Components. Patterns, meaning screens assembled from several components. And for each of them the rules: where it may be used and where it may not. Every component is finished once and in full: all states, tests, automated checks, and on top of that an independent review by an agent working through a checklist. After that the component is static. Nobody edits it per screen.</p>
+            </section>
+        </article>
+
+        <article class="modal-article">
+            <h5 class="modal-article__h5">Skills on top of the library</h5>
+            <section  class="modal-article__section">
+                <p>Above the components sit skills: instructions an agent loads for one particular job.</p>
+                <p>A UX skill checks a screen or a prototype for the UX decisions, the usual mistakes, and comes back with recommendations. A UI skill works on visual balance, rhythm and spacing of a screen assembled from finished components, without touching the components themselves. Copy skills write the text for the product, the interface, a landing page or a presentation from the brand book and the decisions already made, so the old wording stops leaking in from the legacy.</p>
             </section>
         </article>
 
