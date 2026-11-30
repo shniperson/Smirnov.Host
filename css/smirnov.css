@@ -2144,3 +2144,93 @@ ul.social-buttons{
     box-shadow: 0 0 10px -2px rgb(0 0 0 / 50%);
     border-radius: 4px;
 }
+
+
+/* AI-Native Design (NDA) */
+
+.navigation-nda{
+    font-size: .6em;
+    letter-spacing: .12em;
+    vertical-align: middle;
+    opacity: .45;
+    margin-left: .6em;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 1px 5px;
+}
+
+.code-frame{
+    margin: 0;
+    padding: 1.4em 1.6em;
+    overflow-x: auto;
+    font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #d7d6e2;
+    white-space: pre;
+    tab-size: 4;
+}
+.code-frame code{
+    font: inherit;
+}
+.code-frame .c-path{
+    color: #666;
+}
+.code-frame .c-h{
+    color: #fff;
+}
+.code-frame .c-num{
+    color: #666;
+}
+.code-frame .c-do{
+    color: #ffff83;
+}
+.code-frame .c-dont{
+    color: #c98b8b;
+}
+.code-frame .c-tok{
+    color: #9fb8e0;
+}
+
+.code-inline{
+    font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+    font-size: .85em;
+    color: #ffff83;
+    background: rgba(255,255,255,.06);
+    border-radius: 3px;
+    padding: .1em .4em;
+}
+
+.about__img_ai-native{
+    max-width: 740px;
+    width: 100%;
+}
+.about__img_ai-native .code-frame{
+    font-size: 13px;
+}
+
+@media screen and (max-width: 1280px){
+    .code-frame{
+        font-size: 12px;
+        padding: 1.2em;
+    }
+    .about__img_ai-native .code-frame{
+        font-size: 11px;
+    }
+}
+
+@media screen and (max-width: 50em) {
+    .article-body.ai-native{
+        flex-direction: column-reverse;
+    }
+    .code-frame{
+        /* 64 знаков в самой длинной строке: подгоняем кегль под ширину экрана,
+           чтобы ASCII-схема не ехала вбок и не ломалась переносом */
+        font-size: clamp(7px, 1.95vw, 12px);
+        line-height: 1.75;
+        padding: 1em .8em;
+    }
+    .about__img_ai-native .code-frame{
+        font-size: clamp(7px, 1.95vw, 12px);
+    }
+}

@@ -6,3 +6,7 @@
 
 # Vercel CLI
 .vercel
+
+# AI-ассистент: локальные инструкции, не для публичного репо
+CLAUDE.md
+AGENTS.md

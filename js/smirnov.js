@@ -44,10 +44,14 @@
     function openModal(id) {
         const modal = document.getElementById(id);
         modal.showModal();
+        // Видео в модалках грузятся с preload="none", поэтому играем их только при открытии
+        modal.querySelectorAll('video').forEach(v => {
+            if (v.closest('.carousel')) return; // каруселью управляет свой код
+            let p = v.play();
+            if (p && p.catch) { p.catch(function(){}); }
+        });
         if (modal._activateCarousel) {
             modal._activateCarousel();
-        } else {
-            modal.querySelectorAll('video').forEach(v => v.play());
         }
         requestAnimationFrame(() => requestAnimationFrame(() => {
             modal.classList.add('open-modal');
@@ -61,10 +65,21 @@
         modal.classList.remove('open-modal');
         $('body').removeClass('body-hidden');
         modal.querySelectorAll('video').forEach(v => v.pause());
-        modal.addEventListener('transitionend', function handler() {
-            modal.removeEventListener('transitionend', handler);
+        // transitionend всплывает и от детей, поэтому слушаем только саму модалку.
+        // Плюс запасной таймер: если перехода нет (prefers-reduced-motion), диалог всё равно закроется.
+        let done = false;
+        function finish() {
+            if (done) return;
+            done = true;
+            modal.removeEventListener('transitionend', onEnd);
             modal.close();
-        });
+        }
+        function onEnd(e) {
+            if (e.target !== modal) return;
+            finish();
+        }
+        modal.addEventListener('transitionend', onEnd);
+        setTimeout(finish, 600);
     }
 
     $('.btn-close-modal').click(closeModal);
@@ -75,6 +90,7 @@
         closeModal();
     });
 
+    $('#openModalAiNative').click(function(){ openModal('modalAiNative'); });
     $('#openModalUvaga').click(function(){ openModal('modalUvaga'); });
     $('#openModalPeak').click(function(){ openModal('modalPeak'); });
     $('#openModalSmirnovform').click(function(){ openModal('modalSmirnovform'); });
@@ -84,10 +100,10 @@
     $('#openModalVesna').click(function(){ openModal('modalVesna'); });
 
     let vidAdmin = document.getElementById("qurator-admin");
-    vidAdmin.playbackRate = 2;
+    if (vidAdmin) { vidAdmin.playbackRate = 2; }
 
     let vidProf = document.getElementById("qurator-prof");
-    vidProf.playbackRate = 2.5;
+    if (vidProf) { vidProf.playbackRate = 2.5; }
 
     // UVAGA: карусель воркспейсов — у каждого слайда своё зацикленное видео
     let uvagaModal = document.getElementById("modalUvaga");
@@ -213,7 +229,7 @@
         //.addIndicators({name: "overlay-recent"})
         .addTo(controller);
 
-    let overlayRecent2 = new ScrollMagic.Scene({triggerElement: "#uvaga", duration: 300, offset: -150})
+    let overlayRecent2 = new ScrollMagic.Scene({triggerElement: "#ai-native", duration: 300, offset: -150})
         .setTween("#overlay-recent", 1, {opacity: 1})
         //.addIndicators({name: "overlay-recent-2"})
         .addTo(controller);
@@ -250,11 +266,6 @@
         //.addIndicators({name: "overlay-mentoring2"})
         .addTo(controller);
 
-
-    let overlayPlans2 = new ScrollMagic.Scene({triggerElement: "#sport", duration: 300, offset: -200})
-        .setTween("#overlay-plans2", 1, {opacity: 1})
-        //.addIndicators({name: "overlay-plans-2"})
-        .addTo(controller);
 
     let overlaySport = new ScrollMagic.Scene({triggerElement: "#sport", duration: 300, offset: -200})
         .setTween("#overlay-sport", 1, {opacity: 0})
