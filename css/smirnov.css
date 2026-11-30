@@ -293,7 +293,8 @@ video{
 
 .about__info p,
 .about__info li{
-    font-size: 1.8em;
+    /* тот же кегль, что у основного текста в модалках (.modal-main: 1.4em) */
+    font-size: 1.4em;
     color: #ccc
 }
 
@@ -322,10 +323,6 @@ video{
     .about__info {
         padding: 0 2em;
     }
-    .about__info p,
-    .about__info li{
-        font-size: 1.3em;
-    }
 }
 @media screen and (max-width: 50em) {
     .article-header{
@@ -342,11 +339,6 @@ video{
         flex: 1 1 100%;
         width: 100%;
         padding: 1em;
-    }
-
-    .about__info p,
-    .about__info li{
-        font-size: 1.2em;
     }
 }
 
