@@ -158,22 +158,15 @@
         <div class="about__img about__img_ai-native">
             <div class="screen-frame">
                 <div class="screen-frame__bar"><span></span><span></span><span></span></div>
-                <pre class="code-frame"><code><span class="c-path">design-system/design.md</span>
+                <pre class="code-frame"><code><span class="c-path">AI-native design process</span>
 
-<span class="c-h">## Do's and Don'ts</span>
-
-<span class="c-do">Do</span>    build from what's approved: Storybook &rarr; specs &rarr; kit.
-      Something new only if nothing fits. Then it's a candidate
-      for the system.
-<span class="c-do">Do</span>    design every state: empty, loading, error, timeout,
-      long data, RTL, mobile.
-<span class="c-do">Do</span>    hold WCAG AA contrast: 4.5:1 text, 3:1 control borders.
-
-<span class="c-dont">Don't</span> use hex, px or arbitrary values. Tokens only.
-<span class="c-dont">Don't</span> use <span class="c-tok">{color.primary}</span> for more than one main action
-      on a screen.
-<span class="c-dont">Don't</span> show real card numbers, PANs, keys or customer data.
-      Synthetic only.</code></pre>
+<span class="c-h">meeting</span>     recording &rarr; transcript &rarr; summary &rarr; Jira task
+<span class="c-h">task</span>        agent reads design.md, tokens, specs, Storybook
+<span class="c-h">assemble</span>    screen with every state, dark mode, RTL, mobile
+<span class="c-h">checks</span>      <span class="c-do">lint:tokens &middot; kit:drift &middot; docs:audit &middot; story tests</span>
+<span class="c-h">review</span>      a human looks at the interface, not the code
+<span class="c-h">ship</span>        pull request &rarr; merge closes the task
+<span class="c-h">system</span>      anything the system lacked becomes a candidate</code></pre>
             </div>
         </div>
 
@@ -602,64 +595,55 @@
             <h5 class="modal-article__h5">About</h5>
             <section  class="modal-article__section">
                 <p>A large payment system. Under NDA.</p>
-                <p>My title said product designer. The year went somewhere else: into rebuilding how design gets made there. Who writes what. Where the truth lives. What a person decides and what an agent assembles.</p>
-            </section>
-        </article>
-
-        <article class="modal-article">
-            <h5 class="modal-article__h5">Before</h5>
-            <section  class="modal-article__section">
-                <p>Five-plus years of product. Payment widgets, a back office, client cabinets, a wallet. Several teams, each grown its own way. So, design systems. Plural. A library someone started and dropped. A Figma file three people use. Tokens in one team's code the next team never heard of. Four buttons that are the same button.</p>
-                <p>The usual fix is to pick one and call it the standard. I didn't think it would hold. The old ones drifted because nothing ever checked them.</p>
-            </section>
-        </article>
-
-        <article class="modal-article">
-            <h5 class="modal-article__h5">One system, with a machine that checks it</h5>
-            <section  class="modal-article__section">
-                <p>What we built instead: five layers in one repository. People read it. Agents read it.</p>
+                <p>On paper I am a product designer. In practice the year went into rebuilding how design gets made in the company at all: where a task comes from, where the truth about an interface lives, what a person decides and what an agent assembles.</p>
             </section>
         </article>
 
         <article class="modal-article modal-article_img">
             <div class="screen-frame">
                 <div class="screen-frame__bar"><span></span><span></span><span></span></div>
-                <pre class="code-frame"><code><span class="c-num">5.</span> <span class="c-h">Prototypes</span>     React &rarr; static HTML. Whole screens and flows,
-                   every state, built only from what's approved
-<span class="c-num">4.</span> <span class="c-h">Storybook</span>      Approved components, patterns and templates,
-                   with the code
-<span class="c-num">3.</span> <span class="c-h">Specs</span>          *.component.md / *.pattern.md / *.template.md:
-                   behaviour, rules, prohibitions
-<span class="c-num">2.</span> <span class="c-h">design.md</span>      What is required and what is forbidden
-<span class="c-num">1.</span> <span class="c-h">Tokens</span>         *.tokens.json: colour, type, radii, shadows,
-                   light and dark
+                <pre class="code-frame"><code><span class="c-dont">before</span>                        <span class="c-do">after</span>
 
-   Next to it, Figma: a kit synced to the tokens, visual
-   search, screens for arguing over</code></pre>
+designer draws every screen   designer builds the system, reviews
+Figma &rarr; handoff &rarr; dev         agent assembles from the system
+5 states of 20 drawn          every state by rule: empty, error,
+                              dark, RTL, mobile
+truth in Figma, goes stale    truth in the repo, checked by machine
+notes after a meeting         transcript &rarr; summary &rarr; Jira &rarr; PR
+product team only             product, marketing, sales, support</code></pre>
             </div>
         </article>
 
         <article class="modal-article">
-            <h5 class="modal-article__h5"></h5>
+            <h5 class="modal-article__h5">Before</h5>
             <section  class="modal-article__section">
-                <p>Every part has one place where it is true. Tokens in JSON. Rules in Markdown. Component code in Storybook. Screens in prototypes. Decisions in a log, with the date and what we rejected. Two sources disagree? That's a bug, and it gets fixed at the source.</p>
-                <p>And it is enforced. A token linter fails on any raw hex or px. A drift check against the Figma kit. A registry that flags specs falling behind the code. Story tests, page audit. The agent runs all of it and writes a report. I don't read the code. I look at the interface.</p>
+                <p>The platform is over five years old: a payment widget, a back office, client cabinets, a wallet. Several teams and several directions, each with its own history, so there were several design systems too, none of them finished. One in Figma, one in code, one in people's heads. The truth about the interface lived nowhere in full, and every new screen drifted away from the one next to it.</p>
+                <p>The usual move here is to pick one of the systems and declare it the standard. I didn't go that way: the old ones drifted because nobody checked anything, and a new one would drift for the same reason.</p>
+            </section>
+        </article>
+
+        <article class="modal-article">
+            <h5 class="modal-article__h5">One system, and a machine that checks it</h5>
+            <section  class="modal-article__section">
+                <p>Instead we put five layers into one repository: tokens, design.md with the rules, a spec per component, Storybook with the code, prototypes of whole screens. People read them, agents read them.</p>
+                <p>Each part of the system has one place where it is real: tokens in JSON, rules in Markdown, component code in Storybook, screens in prototypes, decisions in a log with dates and rejected options. When two sources disagree, that is a bug, and it gets fixed at the source.</p>
+                <p>The rules hold on checks, not on discipline. A token linter fails the build on any hex or px that bypasses the system, a separate check catches drift from the Figma kit, a registry shows which specs have fallen behind the code, and there are story tests and a page audit on top. The agent runs all of it itself and writes a report, and I review the interface rather than the code.</p>
             </section>
         </article>
 
         <article class="modal-article">
             <h5 class="modal-article__h5">How a decision gets made</h5>
             <section  class="modal-article__section">
-                <p>Small case, whole method. Stock shadcn draws an input border at 1.26:1 contrast. Fine for a labelled field. But the same token draws the checkbox and the radio, where the border is the entire control, and WCAG wants 3:1 there. I had the agent pull how nine design systems solved it and verify every number against their source: GOV.UK at 19.6:1 down to Primer at 1.43:1. We went just over 3:1, like Polaris and Atlassian. Darker got rejected, the borders go heavy. Into the decision log: date, choice, reason, what we turned down. The agent will not propose it again.</p>
+                <p>One case instead of a description of the method. In stock shadcn the input border has 1.26:1 contrast against the background. For a labelled field that will do, but the same token draws the checkbox and the radio, where the border is the only sign of a control, and WCAG asks for 3:1. I had the agent collect how nine design systems solved this and verify the numbers against their sources: from 19.6:1 at GOV.UK down to 1.43:1 at Primer. We took just over 3:1, like Polaris and Atlassian; the darker option was rejected because the borders get heavy. The decision log got the date, the choice, the reason and the rejected option, so the agent will not offer it again.</p>
             </section>
         </article>
 
         <article class="modal-article">
-            <h5 class="modal-article__h5">The process, not the tool</h5>
+            <h5 class="modal-article__h5">The process around the system</h5>
             <section  class="modal-article__section">
-                <p>A design system changes nothing if tasks keep arriving and leaving the old way.</p>
-                <p>Take a meeting with stakeholders. It used to leave a recording nobody rewatches. Now it leaves a transcript with timecodes and speakers, run locally, so no audio of a payment company's meeting goes anywhere. Then a summary: decided, open, shown, who owes what. Every line with its timecode. A three-hour meeting, and nobody sits through it twice.</p>
-                <p>Then it splits. Decisions to the log. Questions to the open list. Tasks to the stakeholder and into the tracker, context attached. Delivery shows up as a pull request, and the merge is what closes the task.</p>
+                <p>A design system on its own changes nothing while tasks keep arriving and leaving the old way. So the whole path of a task was rewritten, and it starts with a meeting.</p>
+                <p>A meeting with stakeholders used to leave behind a recording nobody rewatched. Now the recording is transcribed locally, on our own machine, with the speakers separated, and a summary is built from it: what was decided, what is still open, what was shown, who owes what to whom. Every item has a timecode. Nobody watches a three-hour meeting a second time.</p>
+                <p>Then the summary goes to its places. Decisions to the log. Questions to the open list. Tasks to the stakeholder and into Jira, with the context from the meeting attached. The result shows up as a pull request, and the merge closes the task.</p>
             </section>
         </article>
 
@@ -676,7 +660,7 @@ summary          decisions &middot; open questions &middot; what was shown &midd
 <span class="c-do">&rarr; approved by a human</span>
 decisions        decision log: date, reason, what we rejected
 questions        open questions, owned by someone
-tasks            to the stakeholder and into the tracker,
+tasks            to the stakeholder and into Jira,
                  with the context attached
 delivery         pull request. The task closes on the merge,
                  not on someone's memory</code></pre>
@@ -684,27 +668,27 @@ delivery         pull request. The task closes on the merge,
         </article>
 
         <article class="modal-article">
-            <h5 class="modal-article__h5">Every team, not only product</h5>
+            <h5 class="modal-article__h5">For every team</h5>
             <section  class="modal-article__section">
-                <p>Marketing wants a landing page. Sales wants a demo by Thursday. Support wants a status page. All of it used to queue behind the roadmap and get built from whatever was lying around. Which is how you end up with four buttons.</p>
-                <p>Now any team takes the system, works with an agent and gets a real page. Real components, every state, dark mode, RTL. On a link. Dev plugs in the backend and ships.</p>
-                <p>What I kept for myself: visual search, the key copy, micro-interactions. The things that tell our product from the one next door. Agents average those away.</p>
+                <p>Interfaces in the company are needed well beyond product: by marketing, sales and support. Their requests used to wait in line behind the roadmap and get built from whatever was at hand, which is how extra versions of a button kept appearing.</p>
+                <p>Now any team takes the same system, works with an agent and gets a working page with every state, dark mode and RTL, on a link. Engineering connects the backend and ships. The design process is set up the same way for every department.</p>
+                <p>I kept visual search, the key copy and micro-interactions for myself: these are what tell the product from its neighbour, and an agent averages them down to a common denominator.</p>
             </section>
         </article>
 
         <article class="modal-article">
-            <h5 class="modal-article__h5">Security, because it is payments</h5>
+            <h5 class="modal-article__h5">Security</h5>
             <section  class="modal-article__section">
-                <p>First question in every room. The system never touches money or customer data. Interface layer only. Synthetic data in every prototype and every prompt. Separate repository, access by role, normal review and CI. What may never reach an AI tool is written down with security and checked. PCI scopes AI like any other technology, and so do we.</p>
+                <p>In a payment company this is the first question. The system works with the interface layer only and never touches money or customer data. Data in prototypes and prompts is synthetic. The repository is separate, access is by role, production code goes through the usual review and CI. What must never reach an AI tool is written down together with security and checked. PCI SSC treats AI as any other technology in scope, and so do we.</p>
             </section>
         </article>
 
         <article class="modal-article">
-            <h5 class="modal-article__h5">What I would not repeat</h5>
+            <h5 class="modal-article__h5">What I would do differently</h5>
             <section  class="modal-article__section">
-                <p>Working a batch of components at once. One at a time, with tests that actually run.</p>
-                <p>Writing rules before the checks. A rule nobody verifies gets broken, and the agent breaks it first.</p>
-                <p>What I would do again: tokens in JSON with a description on every one. And the decision log, from day one. An agent without memory proposes the rejected thing again. Politely. Forever.</p>
+                <p>I would not work through a batch of components at once: one component, tests that actually run, then the next.</p>
+                <p>I would write the checks on the same day as the rules: a rule without a check is the first thing an agent breaks.</p>
+                <p>I would repeat the tokens in JSON with a description on each, and the decision log from day one. An agent without memory keeps offering what was already rejected.</p>
             </section>
         </article>
     </main>
