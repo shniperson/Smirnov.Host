@@ -149,6 +149,31 @@
     }
 
 
+    // Фоновые видео секций: не грузим, пока секция не в кадре.
+    // sport-run.mp4 — 9 МБ, а до этой секции доскроллит не каждый.
+    let lazyVideos = document.querySelectorAll('.video-lazy');
+    if (lazyVideos.length && 'IntersectionObserver' in window) {
+        let videoObserver = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                let v = entry.target;
+                if (entry.isIntersecting) {
+                    let pr = v.play();
+                    if (pr && pr.catch) { pr.catch(function(){}); }
+                } else if (!v.paused) {
+                    v.pause();
+                }
+            });
+        }, {rootMargin: '200px 0px', threshold: 0.1});
+        lazyVideos.forEach(function(v){ videoObserver.observe(v); });
+    } else {
+        // Без IntersectionObserver ведём себя по-старому
+        lazyVideos.forEach(function(v){
+            v.setAttribute('preload', 'metadata');
+            let pr = v.play();
+            if (pr && pr.catch) { pr.catch(function(){}); }
+        });
+    }
+
     // Магия скролла
     let controller = new ScrollMagic.Controller();
 
